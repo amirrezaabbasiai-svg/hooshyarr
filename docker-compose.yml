@@ -1,0 +1,11 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - hooshyar-data:/data
+    restart: unless-stopped
+  # Phase-2: add postgres+pgvector here and switch HOOSHYAR_DB to a DSN
+volumes:
+  hooshyar-data:
